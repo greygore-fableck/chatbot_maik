@@ -47,7 +47,6 @@ intents:
   - smalltalk_who_are_you
   - smalltalk_what_can_you_do
   - smalltalk_compliment
-  - smalltalk_humor
   - smalltalk_coffee
   - smalltalk_time_meta
   - smalltalk_why_so
@@ -93,6 +92,10 @@ intents:
   - interaktiv_llm_api_approach
   - interaktiv_learning_fit
   - interaktiv_team_knowledge
+  - sozialwerk_role_interest
+  - sozialwerk_ai_ideas
+  - sozialwerk_bartels_context
+  - sozialwerk_learning_fit
 
   - meta_privacy
   - clarify_retry
@@ -447,9 +450,9 @@ responses:
     - text: |
         Sekunde. Vielleicht ist einer dieser Wege gerade einfacher.
       buttons:
-        - title: "Kaffee oder Tee?"
-          payload: "/playground_coffee_tea"
-        - title: "Bist du eher kreativ oder strukturiert??"
+        - title: "Was bringst du mit?"
+          payload: "/experience_summary"
+        - title: "Bist du eher kreativ oder strukturiert?"
           payload: "/playground_structure_creativity"
         - title: "Zeig mir mehr Vorschläge ..."
           payload: "/show_playground_questions"
@@ -957,36 +960,13 @@ responses:
         - title: "Frag mich was ..."
           payload: "/show_playground_questions"
 
-  utter_smalltalk_humor:
-    - text: ""
-      custom:
-        followups:
-          - delay: 1400
-            text: "Lass mich kurz überlegen ..."
-          - delay: 6200
-            text: "▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒ ▒▒▒▒ ▒▒▒▒▒▒▒. :')"
-          - delay: 9500
-            text: |
-              Mhh, mein BE-SERIOUS-FILTER hat ihn vorsorglich blockiert.
-
-              Schade eigentlich.
-          - delay: 14800
-            text: "Manche Dinge bleiben wohl doch eher dem persönlichen Kontakt vorbehalten."
-            buttons:
-              - title: "Kontakt herstellen"
-                payload: "/contact_email"
-              - title: "Erzähl mir was zur Praxisphase"
-                payload: "/praxisphase_info"
-              - title: "Frag mich was ..."
-                payload: "/show_playground_questions"
-
   utter_smalltalk_time_meta:
     - text: "Zeit ist hier relativ. Aber ja, prinzipiell bin ich auch nachts ansprechbar."
       custom:
         idle_followup: true
       buttons:
-        - title: "Kennst du einen guten Witz?"
-          payload: "/smalltalk_humor"
+        - title: "Erzähl mir was zur Praxisphase"
+          payload: "/praxisphase_info"
         - title: "Frag mich was ..."
           payload: "/show_playground_questions"
 
@@ -1509,6 +1489,58 @@ responses:
           payload: "/person_motivation"
         - title: "Frag mich was ..."
           payload: "/show_playground_questions"
+
+  utter_sozialwerk_role_interest:
+    - text: |
+        Mich reizt am Sozialwerk St. Georg, dass digitale Lösungen dort sehr nah an echten Menschen und echten Abläufen liegen.
+
+        Für meine Praxisphase wäre das spannend, weil ich KI, Webentwicklung und Medieninformatik nicht nur theoretisch vertiefen möchte, sondern an sinnvollen Anwendungsfällen.
+      buttons:
+        - title: "Welche KI-Ideen?"
+          payload: "/sozialwerk_ai_ideas"
+        - title: "Was passt an deinem Profil?"
+          payload: "/sozialwerk_learning_fit"
+        - title: "Zeig mir das Projekt 🤖💬"
+          payload: "/project_chatbot"
+
+  utter_sozialwerk_ai_ideas:
+    - text: |
+        Ich denke zuerst an kleine, realistische Anwendungen: Wissen schneller auffindbar machen, interne Fragen besser strukturieren oder Prozesse verständlicher erklären.
+
+        Gerade mit Chatbots, LLMs oder später auch agentischen Ansätzen könnte man prüfen, wo digitale Unterstützung im Alltag wirklich entlastet.
+      buttons:
+        - title: "Was ist RAG?"
+          payload: "/rag_question"
+        - title: "Was bringst du mit?"
+          payload: "/experience_summary"
+        - title: "Wie gehst du vor?"
+          payload: "/sozialwerk_bartels_context"
+
+  utter_sozialwerk_bartels_context:
+    - text: |
+        Der Artikel über Dr. Bartels klingt für mich spannend, weil dort Digitalisierung sehr praktisch beschrieben wird: Prozesse optimieren und neue digitale Elemente in Dienstleistungen denken.
+
+        Genau so einen Rahmen suche ich für die Praxisphase: erst verstehen, wo der Bedarf liegt, dann mit kleinen Prototypen prüfen, was wirklich hilfreich ist.
+      buttons:
+        - title: "Welche KI-Ideen?"
+          payload: "/sozialwerk_ai_ideas"
+        - title: "Wie arbeitest du dich ein?"
+          payload: "/person_development"
+        - title: "Zeig mir die Technik 🛠️"
+          payload: "/tech_impl"
+
+  utter_sozialwerk_learning_fit:
+    - text: |
+        Ich bringe Gestaltung, Webentwicklung, Medieninformatik und erste Chatbot-Erfahrung mit.
+
+        Gleichzeitig möchte ich mein Wissen im Bereich KI, LLMs und Agentic AI weiter vertiefen. Eine Praxisphase beim Sozialwerk St. Georg wäre für mich interessant, weil diese Themen dort einen konkreten Nutzen bekommen könnten.
+      buttons:
+        - title: "Erfahrung mit KI?"
+          payload: "/ai_experience"
+        - title: "Was ist RAG?"
+          payload: "/rag_question"
+        - title: "Kontakt anzeigen"
+          payload: "/contact_email"
 
   utter_meta_privacy:
     - text: "Datenschutz: Ich halte die Interaktion so schlank wie möglich — ohne unnötige Datensammelei. Wenn du willst, kann ich dir den Umgang kurz erklären."

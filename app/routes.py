@@ -19,6 +19,12 @@ MATCH_EXACT = "exact"
 MATCH_CONTAINS = "contains"
 BOOK_RECOMMENDATION_PROMPT_PAYLOAD = "__book_recommendation_prompt__"
 BOOK_RECOMMENDATION_LIST_PAYLOAD = "__book_recommendation_list__"
+CONTEXTUAL_DIRECT_PAYLOADS = {
+    "/sozialwerk_role_interest",
+    "/sozialwerk_ai_ideas",
+    "/sozialwerk_bartels_context",
+    "/sozialwerk_learning_fit",
+}
 MAX_BOOK_RECOMMENDATION_LENGTH = 20
 BOOK_RECOMMENDATIONS_PATH = Path(__file__).resolve().parent / "data" / "book_recommendations.json"
 DEFAULT_FALLBACK_TEXTS = [
@@ -50,9 +56,9 @@ DEFAULT_FALLBACK_BUTTON_SETS = [
         {"title": "Nicht ganz? Dann vielleicht das:", "payload": "/show_playground_questions"},
     ],
     [
-        {"title": "Kaffee oder Tee?", "payload": "/playground_coffee_tea"},
+        {"title": "Was bringst du mit?", "payload": "/experience_summary"},
         {"title": "Bist du eher kreativ oder strukturiert?", "payload": "/playground_structure_creativity"},
-        {"title": "Frühaufsteher oder Nachteule?", "payload": "/playground_early_bird"},
+        {"title": "Was möchtest du fachlich vertiefen?", "payload": "/person_development"},
     ],
 ]
 # Order matters: more specific rewrites should stay above broader topic matches.
@@ -319,7 +325,7 @@ NORMALIZATION_RULES = [
     },
     {
         "payload": "/smalltalk_why_so",
-        "match": MATCH_CONTAINS,
+        "match": MATCH_EXACT,
         "aliases": {
             "warum so",
             "wieso so",
@@ -435,6 +441,68 @@ NORMALIZATION_RULES = [
         },
     },
     {
+        "payload": "/sozialwerk_role_interest",
+        "match": MATCH_CONTAINS,
+        "aliases": {
+            "warum sozialwerk st georg",
+            "warum sozialwerk st. georg",
+            "warum st georg",
+            "warum st. georg",
+            "was reizt dich am sozialwerk st georg",
+            "was interessiert dich am sozialwerk st georg",
+            "warum möchtest du zum sozialwerk",
+            "warum georgs.plus",
+            "warum georgs plus",
+        },
+    },
+    {
+        "payload": "/sozialwerk_ai_ideas",
+        "match": MATCH_CONTAINS,
+        "aliases": {
+            "welche ki ideen hättest du für das sozialwerk",
+            "welche ki ideen passen zu st georg",
+            "was könnte man mit ki im sozialwerk machen",
+            "wie könnte ki beim sozialwerk helfen",
+            "welche anwendungsfälle siehst du für ki beim sozialwerk",
+            "welche anwendungsfälle siehst du bei st georg",
+            "wie könnten llms im sozialwerk eingesetzt werden",
+            "wie könnte agentic ai im sozialwerk helfen",
+            "wie könnte man internes wissen bei st georg besser zugänglich machen",
+            "wie könnte man internes wissen beim sozialwerk besser zugänglich machen",
+        },
+    },
+    {
+        "payload": "/sozialwerk_bartels_context",
+        "match": MATCH_CONTAINS,
+        "aliases": {
+            "dr bartels",
+            "dr. bartels",
+            "matthias bartels",
+            "warum dr bartels",
+            "warum dr. bartels",
+            "was hat dr bartels damit zu tun",
+            "was findest du am artikel über dr bartels spannend",
+            "was interessiert dich an matthias bartels",
+            "was reizt dich an georgs.plus",
+            "was reizt dich an georgs plus",
+            "wie würdest du bei georgs plus vorgehen",
+            "wie passt digitalisierung zu georgs plus",
+        },
+    },
+    {
+        "payload": "/sozialwerk_learning_fit",
+        "match": MATCH_CONTAINS,
+        "aliases": {
+            "was passt an deinem profil zum sozialwerk",
+            "was bringst du für das sozialwerk mit",
+            "warum passt dein profil zu st georg",
+            "warum passt dein profil zum sozialwerk st georg",
+            "passt dein chatbot projekt zum sozialwerk",
+            "was möchtest du beim sozialwerk lernen",
+            "wo möchtest du dich bei st georg weiterentwickeln",
+        },
+    },
+    {
         "payload": "/projects_experience",
         "match": MATCH_CONTAINS,
         "aliases": {
@@ -478,15 +546,6 @@ NORMALIZATION_RULES = [
             "wo willst du in ein paar jahren stehen",
             "wie sieht deine zukunft aus",
             "wo willst du langfristig hin",
-        },
-    },
-    {
-        "payload": "/smalltalk_humor",
-        "match": MATCH_EXACT,
-        "aliases": {
-            "haha",
-            "lol",
-            "witzig",
         },
     },
     {
@@ -957,6 +1016,35 @@ def webhook():
     if direct_person_name_opinion is not None:
         return jsonify(direct_person_name_opinion)
 
+    normalized_message = normalize_user_message(message)
+    if normalized_message in CONTEXTUAL_DIRECT_PAYLOADS:
+        remember_company_conversation_message(sender, message)
+        try:
+            data = send_message(normalized_message, sender=sender)
+        except requests.RequestException:
+            return jsonify(
+                {
+                    "response": "Der Bot ist gerade kurz nicht erreichbar. Versuch es bitte in 10–20 Sekunden nochmal.",
+                }
+            )
+
+        if not data:
+            return jsonify(build_default_fallback_response())
+
+        messages = []
+        for item in data:
+            text = item.get("text", "") or ""
+            buttons = item.get("buttons") or []
+            custom = item.get("custom") or {}
+            if text or buttons or custom:
+                direct_message = {"text": text, "buttons": buttons}
+                if custom:
+                    direct_message["custom"] = custom
+                messages.append(direct_message)
+
+        response_text = "\n\n".join(message["text"] for message in messages if message.get("text"))
+        return jsonify({"response": response_text, "messages": messages})
+
     company_context_response = build_company_context_response(
         message,
         history=get_company_conversation_history(sender),
@@ -966,7 +1054,6 @@ def webhook():
     if company_context_response is not None:
         return jsonify(company_context_response)
 
-    normalized_message = normalize_user_message(message)
     if normalized_message == BOOK_RECOMMENDATION_PROMPT_PAYLOAD:
         return jsonify(build_book_recommendation_prompt_response())
     if normalized_message == BOOK_RECOMMENDATION_LIST_PAYLOAD:

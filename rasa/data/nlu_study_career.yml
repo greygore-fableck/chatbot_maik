@@ -603,3 +603,67 @@ nlu:
       - wie vermittelst du prompt engineering
       - wie würdest du rag verständlich erklären
       - wie teilst du neues ki wissen
+
+  - intent: sozialwerk_role_interest
+    examples: |
+      - warum sozialwerk st georg
+      - warum sozialwerk st. georg
+      - warum st georg
+      - warum st. georg
+      - was reizt dich am sozialwerk st georg
+      - was interessiert dich am sozialwerk st georg
+      - warum möchtest du zum sozialwerk
+      - warum möchtest du bei st georg eine praxisphase machen
+      - warum passt das sozialwerk zu deiner praxisphase
+      - was findest du am sozialen kontext beim sozialwerk spannend
+      - warum digitale themen beim sozialwerk st georg
+      - warum medieninformatik beim sozialwerk
+      - warum interessiert dich georgs plus
+      - warum georgs.plus
+
+  - intent: sozialwerk_ai_ideas
+    examples: |
+      - welche ki ideen hättest du für das sozialwerk
+      - welche ki ideen passen zu st georg
+      - was könnte man mit ki im sozialwerk machen
+      - wie könnte ki beim sozialwerk helfen
+      - welche anwendungsfälle siehst du für ki beim sozialwerk
+      - welche anwendungsfälle siehst du bei st georg
+      - wie könnten llms im sozialwerk eingesetzt werden
+      - wie könnte ein chatbot beim sozialwerk helfen
+      - wie könnte agentic ai im sozialwerk helfen
+      - wie kann man beim sozialwerk wissensquellen und werkzeuge verbinden
+      - wie könnte man internes wissen bei st georg besser zugänglich machen
+      - welche digitalen prototypen wären beim sozialwerk sinnvoll
+      - wie kann ki beim sozialwerk prozesse verständlicher machen
+      - wie kann ki mitarbeitende bei st georg entlasten
+
+  - intent: sozialwerk_bartels_context
+    examples: |
+      - warum dr bartels
+      - warum dr. bartels
+      - was hat dr bartels damit zu tun
+      - was findest du am artikel über dr bartels spannend
+      - was interessiert dich an matthias bartels
+      - was reizt dich an georgs plus
+      - was reizt dich an georgs.plus
+      - was findest du an georgsplus spannend
+      - wie würdest du bei georgs plus vorgehen
+      - wie passt digitalisierung zu georgs plus
+      - wie würdest du prozessoptimierung angehen
+      - wie würdest du digitale dienstleistungen angehen
+      - wie würdest du dort mit kleinen prototypen starten
+
+  - intent: sozialwerk_learning_fit
+    examples: |
+      - was passt an deinem profil zum sozialwerk
+      - was bringst du für das sozialwerk mit
+      - warum passt dein profil zu st georg
+      - warum passt dein profil zum sozialwerk st georg
+      - was kannst du bei st georg einbringen
+      - was kannst du beim sozialwerk einbringen
+      - passt dein chatbot projekt zum sozialwerk
+      - warum passt dein chatbot projekt zu st georg
+      - was möchtest du beim sozialwerk lernen
+      - wo möchtest du dich bei st georg weiterentwickeln
+      - wie möchtest du ki dort vertiefen

@@ -213,6 +213,33 @@ COMPANY_PROFILES: dict[str, CompanyProfile] = {
             "praktische Umsetzung und Kommunikation."
         ),
     ),
+    "sozialwerk st georg": CompanyProfile(
+        display_name="Sozialwerk St. Georg",
+        aliases=(
+            "sozialwerk",
+            "sozialwerk st georg",
+            "sozialwerk st. georg",
+            "st georg",
+            "st. georg",
+        ),
+        mention_response=(
+            "Das Sozialwerk St. Georg ist für mich spannend, weil dort digitale Themen nicht "
+            "losgelöst von Menschen gedacht werden. Gerade die Verbindung aus Medieninformatik, "
+            "KI-nahen Systemen und konkreten sozialen Anwendungsfällen finde ich interessant."
+        ),
+        why_response=(
+            "Mich interessiert am Sozialwerk St. Georg besonders, dass Digitalisierung dort einen "
+            "praktischen Nutzen haben kann: Prozesse verständlicher machen, Wissen besser zugänglich "
+            "machen oder Mitarbeitende im Alltag entlasten. Genau an solchen realen Anwendungsfällen "
+            "würde ich in meiner Praxisphase gerne mitarbeiten und dazulernen."
+        ),
+        fit_response=(
+            "Ich bringe Mediengestaltung, ein fast abgeschlossenes Medieninformatik-Studium und "
+            "erste praktische Erfahrung mit einem eigenen Chatbot-Projekt mit. Für eine Praxisphase "
+            "beim Sozialwerk St. Georg wäre für mich spannend, diese Basis mit KI, Webentwicklung "
+            "und sinnvollen digitalen Lösungen im sozialen Kontext zu verbinden."
+        ),
+    ),
 }
 
 WHY_TERMS = {"warum", "wieso", "weshalb"}

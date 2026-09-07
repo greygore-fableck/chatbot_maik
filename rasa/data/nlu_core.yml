@@ -189,22 +189,6 @@ nlu:
       - gefällt mir richtig gut
       - sauber umgesetzt
 
-  - intent: smalltalk_humor
-    examples: |
-      - erzähl einen witz
-      - mach mich lachen
-      - sag was witziges
-      - hast du einen witz?
-      - bist du lustig?
-      - unterhalte mich
-      - haha
-      - lol
-      - witzig
-      - kennst du einen guten witz
-      - bring mich zum lachen
-      - hau einen witz raus
-      - erzähl mal was lustiges
-
   - intent: smalltalk_time_meta
     examples: |
       - wie spät ist es

@@ -192,11 +192,6 @@ rules:
       - intent: smalltalk_compliment
       - action: utter_smalltalk_compliment
 
-  - rule: smalltalk humor
-    steps:
-      - intent: smalltalk_humor
-      - action: utter_smalltalk_humor
-
   - rule: smalltalk coffee
     steps:
       - intent: smalltalk_coffee
@@ -410,6 +405,26 @@ rules:
       - intent: interaktiv_team_knowledge
       - action: utter_interaktiv_team_knowledge
 
+  - rule: sozialwerk role interest
+    steps:
+      - intent: sozialwerk_role_interest
+      - action: utter_sozialwerk_role_interest
+
+  - rule: sozialwerk ai ideas
+    steps:
+      - intent: sozialwerk_ai_ideas
+      - action: utter_sozialwerk_ai_ideas
+
+  - rule: sozialwerk bartels context
+    steps:
+      - intent: sozialwerk_bartels_context
+      - action: utter_sozialwerk_bartels_context
+
+  - rule: sozialwerk learning fit
+    steps:
+      - intent: sozialwerk_learning_fit
+      - action: utter_sozialwerk_learning_fit
+
   - rule: privacy
     steps:
       - intent: meta_privacy
@@ -543,15 +558,3 @@ rules:
       - action: utter_smalltalk_compliment
       - intent: deny
       - action: utter_origin_overview
-
-  - rule: affirm after smalltalk humor
-    steps:
-      - action: utter_smalltalk_humor
-      - intent: affirm
-      - action: utter_project_chatbot
-
-  - rule: deny after smalltalk humor
-    steps:
-      - action: utter_smalltalk_humor
-      - intent: deny
-      - action: utter_praxisphase_info

@@ -195,22 +195,22 @@
         [
           { title: "Warum gerade ein Chatbot?", payload: "/project_why_chatbot", kind: "playground" },
           { title: "Was erwartest du dir von einer Praxisphase?", payload: "/application_details", kind: "playground" },
-          { title: "Kaffee oder Tee?", payload: "/playground_coffee_tea", kind: "playground" },
+          { title: "Was bringst du fachlich mit?", payload: "/experience_summary", kind: "playground" },
         ],
         [
           { title: "Was motiviert dich?", payload: "/person_motivation", kind: "playground" },
           { title: "Was bringst du in ein Team mit?", payload: "/person_collab", kind: "playground" },
-          { title: "Kennst du einen guten Witz?", payload: "Kennst du einen guten Witz?", kind: "playground" },
+          { title: "Welche Technologien nutzt du?", payload: "/tech_skills", kind: "playground" },
         ],
         [
-          { title: "Warum Interaktiv?", payload: "/interaktiv_role_interest", kind: "playground" },
-          { title: "Wie testest du LLM-APIs?", payload: "/interaktiv_llm_api_approach", kind: "playground" },
-          { title: "Frühaufsteher oder Nachteule?", payload: "/playground_early_bird", kind: "playground" },
+          { title: "Was möchtest du fachlich vertiefen?", payload: "/person_development", kind: "playground" },
+          { title: "Welche Aufgaben liegen dir?", payload: "/strengths_tasks", kind: "playground" },
+          { title: "Welche Technologien nutzt du?", payload: "/tech_skills", kind: "playground" },
         ],
         [
-          { title: "Was passt an deinem Profil?", payload: "/interaktiv_learning_fit", kind: "playground" },
-          { title: "Wie erklärst du KI im Team?", payload: "/interaktiv_team_knowledge", kind: "playground" },
-          { title: "Frühaufsteher oder Nachteule?", payload: "/playground_early_bird", kind: "playground" },
+          { title: "Was machst du zum Abschalten?", payload: "/person_unwind", kind: "playground" },
+          { title: "Was machst du gern außerhalb der Arbeit?", payload: "/person_outside_work", kind: "playground" },
+          { title: "Wie arbeitest du im Team?", payload: "/person_collab", kind: "playground" },
         ],
       ];
       const playgroundPromptTexts = [
@@ -764,37 +764,6 @@
         });
       };
 
-      const appendHighlightedMessageText = (container, message) => {
-        const highlight = "be-serious-filter";
-        const lowerMessage = message.toLowerCase();
-        const matchIndex = lowerMessage.indexOf(highlight);
-        if (matchIndex === -1) {
-          container.textContent = message;
-          return;
-        }
-
-        const before = message.slice(0, matchIndex);
-        const matchedText = message.slice(matchIndex, matchIndex + highlight.length);
-        const after = message.slice(matchIndex + highlight.length);
-
-        if (before) {
-          container.appendChild(document.createTextNode(before));
-        }
-
-        const badge = document.createElement("span");
-        badge.className = "chat-inline-badge";
-        badge.textContent = matchedText.toUpperCase();
-        const hintText = "Schützt in verdächtig lockeren Momenten die nötige Rest-Seriosität.";
-        badge.dataset.inlineHintBadge = "true";
-        badge.dataset.inlineHint = hintText;
-        attachInlineHintBadge(badge, hintText);
-        container.appendChild(badge);
-
-        if (after) {
-          container.appendChild(document.createTextNode(after));
-        }
-      };
-
       const appendMessage = (label, message, variant = "bot", buttons = [], custom = null) => {
         const wrapper = document.createElement("div");
         wrapper.className = `chat-message ${variant}`;
@@ -802,16 +771,12 @@
         title.textContent = label;
         const bubble = document.createElement("div");
         bubble.className = "chat-bubble";
-        const isHumorFinalMessage =
-          typeof message === "string" &&
-          message.includes("BE-SERIOUS-FILTER") &&
-          message.includes("Schade eigentlich.");
         const isEarlyBirdMessage =
           typeof message === "string" &&
           message.includes("Leider auch am Wochenende.");
         if (message) {
           const text = document.createElement("div");
-          appendHighlightedMessageText(text, message);
+          text.textContent = message;
           if (/^[\s█▓▒░.]+$/.test(message)) {
             text.classList.add("chat-censored-text");
           }
@@ -844,7 +809,7 @@
         if (Array.isArray(buttons) && buttons.length > 0) {
           const buttonRow = document.createElement("div");
           buttonRow.className = "chat-buttons";
-          if (isHumorFinalMessage || isEarlyBirdMessage) {
+          if (isEarlyBirdMessage) {
             buttonRow.classList.add("chat-buttons-spaced");
           }
           buttons.forEach((btn) => {

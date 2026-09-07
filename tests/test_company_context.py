@@ -43,6 +43,18 @@ class CompanyContextTests(unittest.TestCase):
         self.assert_company_context("ARAG", "arag it", COMPANY_INTENT_MENTION, "praktischem Bezug")
         self.assert_company_context("SCALA?", "scala stage", COMPANY_INTENT_MENTION, "reales KI-Projekt")
         self.assert_company_context("Interaktiv?", "interaktiv", COMPANY_INTENT_MENTION, "hineinwachsen")
+        self.assert_company_context(
+            "Sozialwerk?",
+            "sozialwerk st georg",
+            COMPANY_INTENT_MENTION,
+            "sozialen Anwendungsfällen",
+        )
+        self.assert_company_context(
+            "St. Georg?",
+            "sozialwerk st georg",
+            COMPANY_INTENT_MENTION,
+            "Medieninformatik",
+        )
 
     def test_company_why_inputs(self):
         self.assert_company_context("Wieso adesso?", "adesso", COMPANY_INTENT_WHY, "nutzerorientiert")
@@ -172,6 +184,12 @@ class CompanyContextTests(unittest.TestCase):
             COMPANY_INTENT_WHY,
             "mein Wissen vertiefe",
         )
+        self.assert_company_context(
+            "Warum Sozialwerk St. Georg?",
+            "sozialwerk st georg",
+            COMPANY_INTENT_WHY,
+            "Mitarbeitende im Alltag entlasten",
+        )
 
     def test_company_fit_inputs(self):
         self.assert_company_context(
@@ -227,6 +245,12 @@ class CompanyContextTests(unittest.TestCase):
             "interaktiv",
             COMPANY_INTENT_FIT,
             "Medieninformatik",
+        )
+        self.assert_company_context(
+            "Was passt an Ihrem Profil zum Sozialwerk?",
+            "sozialwerk st georg",
+            COMPANY_INTENT_FIT,
+            "sozialen Kontext",
         )
 
     def test_general_why_company_inputs(self):
@@ -351,6 +375,8 @@ class CompanyContextTests(unittest.TestCase):
         self.assertEqual(current_company_from_message("Warum ARAG?"), "arag it")
         self.assertEqual(current_company_from_message("Warum SCALA stage?"), "scala stage")
         self.assertEqual(current_company_from_message("Warum Interaktiv?"), "interaktiv")
+        self.assertEqual(current_company_from_message("Warum Sozialwerk St. Georg?"), "sozialwerk st georg")
+        self.assertEqual(current_company_from_message("Warum St.Georg?"), "sozialwerk st georg")
         self.assertEqual(company_key_from_value("MSG"), "msg")
         self.assertEqual(company_key_from_value("Machineseeker"), "machineseeker")
         self.assertEqual(company_key_from_value("REWE digital"), "rewe digital")
@@ -361,6 +387,7 @@ class CompanyContextTests(unittest.TestCase):
         self.assertEqual(company_key_from_value("ARAG"), "arag it")
         self.assertEqual(company_key_from_value("SCALA"), "scala stage")
         self.assertEqual(company_key_from_value("Interaktiv GmbH"), "interaktiv")
+        self.assertEqual(company_key_from_value("Sozialwerk"), "sozialwerk st georg")
         self.assertIsNone(current_company_from_message("Warum gerade wir?"))
 
     def test_removed_companies_are_no_longer_detected(self):
