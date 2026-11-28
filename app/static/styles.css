@@ -376,15 +376,17 @@ body {
   opacity: 0.72;
 }
 
-.project-toggle:hover,
-.contact-toggle:hover {
+.project-toggle:hover {
   transform: translateY(-2px);
   box-shadow: 0 24px 60px rgba(31, 31, 28, 0.22);
   background: rgba(31, 79, 69, 0.16);
 }
 
-.project-toggle.is-emphasis,
-.contact-toggle.is-emphasis {
+.contact-toggle:hover {
+  background: rgba(31, 79, 69, 0.12);
+}
+
+.project-toggle.is-emphasis {
   border-color: rgba(253, 247, 236, 0.92);
   background: rgba(253, 247, 236, 0.96);
 }
@@ -763,7 +765,6 @@ body {
   }
 
   .project-toggle:hover,
-  .contact-toggle:hover,
   .contact-mail:hover,
   .contact-copy:hover {
     transform: none;
