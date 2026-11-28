@@ -86,7 +86,7 @@ TRANSLATIONS = {
         "legal.content": "Legal information",
         "legal.placeholder": "The text will be added.",
         "legal.back": "Back to contact",
-        "project.wumpis-welt.name": "Wumpis Welt",
+        "project.wumpis-welt.name": "Wumpis World",
         "project.wumpis-welt.category": "Digital Playground",
         "project.wumpis-welt.description": (
             "A world where children can follow their curiosity, discover new things "
