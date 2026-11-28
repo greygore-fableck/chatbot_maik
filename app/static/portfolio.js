@@ -216,6 +216,7 @@ for (const button of languageButtons) {
 
 function pulseProjectToggle() {
   if (reducedMotion.matches || intro.classList.contains("is-revisited")) return;
+  contactToggle.classList.add("is-emphasis");
   projectToggle.classList.add("is-emphasis", "is-pulse");
   window.setTimeout(() => projectToggle.classList.remove("is-pulse"), 1450);
 }
