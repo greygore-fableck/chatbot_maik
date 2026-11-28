@@ -37,6 +37,11 @@ TRANSLATIONS = {
         "contact.copy": "E-Mail-Adresse kopieren",
         "contact.copied": "Kopiert!",
         "contact.copy_error": "Kopieren nicht verfügbar",
+        "legal.notice": "Impressum",
+        "legal.privacy": "Datenschutz",
+        "legal.content": "Rechtliche Informationen",
+        "legal.placeholder": "Der Text wird ergänzt.",
+        "legal.back": "Zurück zum Kontakt",
         "project.wumpis-welt.name": "Wumpis Welt",
         "project.wumpis-welt.category": "Digitaler Spielplatz",
         "project.wumpis-welt.description": (
@@ -76,6 +81,11 @@ TRANSLATIONS = {
         "contact.copy": "Copy email address",
         "contact.copied": "Copied!",
         "contact.copy_error": "Copying unavailable",
+        "legal.notice": "Legal Notice",
+        "legal.privacy": "Privacy Policy",
+        "legal.content": "Legal information",
+        "legal.placeholder": "The text will be added.",
+        "legal.back": "Back to contact",
         "project.wumpis-welt.name": "Wumpis Welt",
         "project.wumpis-welt.category": "Digital Playground",
         "project.wumpis-welt.description": (

@@ -10,16 +10,57 @@ let switchingLanguage = false;
 const contactToggle = document.getElementById("contact-widget-button");
 const contactWidget = document.getElementById("contact-widget");
 const contactClose = document.getElementById("contact-widget-close-button");
+const contactTitle = document.getElementById("contact-title");
+const contactDetails = document.getElementById("contact-details");
+const legalPanel = document.getElementById("contact-legal");
+const legalBody = document.getElementById("contact-legal-body");
+const legalBack = document.getElementById("contact-legal-back");
+const legalLinks = contactDetails.querySelectorAll(".contact-legal-links a");
 const copyButton = document.getElementById("contact-copy-mail");
 const copyControl = copyButton.parentElement;
 const copyStatus = document.getElementById("contact-copy-status");
 let copyResetTimer;
 let copyMessage;
+let activeLegalView;
 
 function setContactOpen(open) {
   contactWidget.hidden = !open;
   contactToggle.setAttribute("aria-expanded", String(open));
+  if (!open && activeLegalView) showContactDetails();
 }
+
+function showContactDetails() {
+  const { link, title, content } = activeLegalView;
+  activeLegalView = undefined;
+  title.hidden = true;
+  content.hidden = true;
+  legalPanel.hidden = true;
+  contactWidget.classList.remove("is-legal-open");
+  contactWidget.setAttribute("aria-labelledby", contactTitle.id);
+  contactTitle.hidden = false;
+  contactDetails.hidden = false;
+  if (!contactWidget.hidden) link.focus({ preventScroll: true });
+}
+
+for (const link of legalLinks) {
+  const content = document.getElementById(link.hash.slice(1));
+  const title = document.getElementById(`${content.id}-title`);
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    activeLegalView = { link, title, content };
+    contactTitle.hidden = true;
+    contactDetails.hidden = true;
+    title.hidden = false;
+    content.hidden = false;
+    legalPanel.hidden = false;
+    contactWidget.classList.add("is-legal-open");
+    contactWidget.setAttribute("aria-labelledby", title.id);
+    legalBody.scrollTop = 0;
+    title.focus({ preventScroll: true });
+  });
+}
+
+legalBack.addEventListener("click", showContactDetails);
 
 function showCopyFeedback(copied) {
   window.clearTimeout(copyResetTimer);
@@ -54,7 +95,7 @@ async function copyEmail() {
     return document.execCommand("copy");
   } finally {
     helper.remove();
-    if (!contactWidget.hidden) copyButton.focus({ preventScroll: true });
+    if (!contactWidget.hidden && !contactDetails.hidden) copyButton.focus({ preventScroll: true });
   }
 }
 
@@ -69,10 +110,15 @@ copyButton.addEventListener("click", async () => {
 copyButton.addEventListener("focus", () => copyControl.classList.remove("is-tooltip-dismissed"));
 copyControl.addEventListener("pointerenter", () => copyControl.classList.remove("is-tooltip-dismissed"));
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") copyControl.classList.add("is-tooltip-dismissed");
+  if (event.key !== "Escape") return;
+  copyControl.classList.add("is-tooltip-dismissed");
+  if (activeLegalView) showContactDetails();
 });
 
-contactToggle.addEventListener("click", () => setContactOpen(contactWidget.hidden));
+contactToggle.addEventListener("click", () => {
+  setContactOpen(contactWidget.hidden);
+  if (!contactWidget.hidden) contactTitle.focus({ preventScroll: true });
+});
 contactClose.addEventListener("click", () => {
   setContactOpen(false);
   contactToggle.focus({ preventScroll: true });
@@ -136,7 +182,7 @@ async function switchLanguage(nextLanguage) {
   if (switchingLanguage || language === nextLanguage) return;
   switchingLanguage = true;
 
-  const regions = [stage, projectToggleLabel, aboutToggleLabel];
+  const regions = [stage, projectToggleLabel, aboutToggleLabel, contactToggle.querySelector("span")];
   if (!contactWidget.hidden) regions.push(contactWidget);
   const animate = !reducedMotion.matches && typeof stage.animate === "function";
   const outgoing = animate ? regions.map(region => region.animate(
