@@ -8,7 +8,7 @@
     <link rel="icon" href="{{ url_for('static', filename='site-avatar-favicon-16.png', v='20260420-5') }}" type="image/png" sizes="16x16" />
     <link rel="shortcut icon" href="{{ url_for('static', filename='site-avatar-favicon.ico', v='20260420-5') }}" type="image/x-icon" />
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='site-avatar-favicon-180.png', v='20260420-5') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='portfolio-9') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='portfolio-10') }}" />
   </head>
   <body>
     <button class="about-toggle" id="about-toggle" type="button" aria-controls="intro-view about-view">
@@ -53,10 +53,6 @@
       </section>
     </main>
     <button class="contact-toggle" id="contact-widget-button" type="button" aria-controls="contact-widget" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2.5" />
-        <path d="m4 7 8 6 8-6" />
-      </svg>
       <span data-i18n="nav.contact">{{ messages["nav.contact"] }}</span>
     </button>
 
