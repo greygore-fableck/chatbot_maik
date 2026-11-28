@@ -8,9 +8,12 @@
     <link rel="icon" href="{{ url_for('static', filename='site-avatar-favicon-16.png', v='20260420-5') }}" type="image/png" sizes="16x16" />
     <link rel="shortcut icon" href="{{ url_for('static', filename='site-avatar-favicon.ico', v='20260420-5') }}" type="image/x-icon" />
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='site-avatar-favicon-180.png', v='20260420-5') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='portfolio-4') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='portfolio-8') }}" />
   </head>
   <body>
+    <button class="about-toggle" id="about-toggle" type="button" aria-controls="intro-view about-view">
+      <span>{{ messages["nav.about"] }}</span>
+    </button>
     <div class="language-switch" role="group" aria-label="{{ messages['language.label'] }}" data-i18n-label="language.label">
       {% for code, language in languages.items() %}
         {% if not loop.first %}<span aria-hidden="true">/</span>{% endif %}
@@ -34,6 +37,20 @@
         </p>
       </section>
       {% include "projects.html" %}
+      <section class="about-view" id="about-view" aria-label="{{ messages['nav.about'] }}" data-i18n-label="nav.about" hidden>
+        <h1 class="about-heading" tabindex="-1">
+          <span class="about-lead">
+            <span class="about-fragment" data-i18n="about.heading.opening">{{ messages["about.heading.opening"] }}</span>
+            <span class="about-fragment" data-i18n="about.heading.place">{{ messages["about.heading.place"] }}</span>
+          </span>
+          <span data-i18n="about.heading.internet">{{ messages["about.heading.internet"] }}</span>
+          <span class="about-accent">
+            <span class="about-fragment" data-i18n="about.accent.opening">{{ messages["about.accent.opening"] }}</span>
+            <span class="about-fragment" data-i18n="about.accent.ending">{{ messages["about.accent.ending"] }}</span>
+          </span>
+        </h1>
+        <p class="about-subtitle" data-i18n="about.subtitle">{{ messages["about.subtitle"] }}</p>
+      </section>
     </main>
     <button class="contact-toggle" id="contact-widget-button" type="button" aria-label="{{ messages['nav.contact'] }}" data-i18n-label="nav.contact" aria-controls="contact-widget" aria-expanded="false">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,30 +71,34 @@
       </header>
       <div class="contact-body">
         <div class="contact-message">
-          <p data-i18n="contact.question">{{ messages["contact.question"] }}</p>
+          <p>
+            <span data-i18n="contact.question">{{ messages["contact.question"] }}</span>
+            <span data-i18n="contact.greeting">{{ messages["contact.greeting"] }}</span>
+          </p>
           <p data-i18n="contact.reply">{{ messages["contact.reply"] }}</p>
         </div>
         <div class="contact-actions">
-          <button
-            class="contact-mail"
-            id="contact-copy-mail"
-            type="button"
-            data-copy-value="{{ email }}"
-            aria-label="{{ messages['contact.copy'] }}"
-            data-i18n-label="contact.copy"
-          >
-            {{ email }}
-            <svg class="contact-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="8" y="8" width="12" height="12" rx="2" />
-              <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
-            </svg>
-          </button>
+          <div class="contact-action-buttons">
+            <a class="contact-mail" href="mailto:{{ email }}">{{ email }}</a>
+            <div class="contact-copy-control">
+              <button class="contact-copy" id="contact-copy-mail" type="button" data-copy-value="{{ email }}" aria-labelledby="contact-copy-tooltip">
+                <svg class="contact-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                </svg>
+                <svg class="contact-copy-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+              </button>
+              <span class="contact-copy-tooltip" id="contact-copy-tooltip" role="tooltip" data-i18n="contact.copy">{{ messages["contact.copy"] }}</span>
+            </div>
+          </div>
           <p class="contact-copy-status" id="contact-copy-status" role="status"></p>
         </div>
       </div>
     </section>
 
     <script id="portfolio-translations" type="application/json">{{ translations | tojson }}</script>
-    <script src="{{ url_for('static', filename='portfolio.js', v='3') }}" defer></script>
+    <script src="{{ url_for('static', filename='portfolio.js', v='5') }}" defer></script>
   </body>
 </html>

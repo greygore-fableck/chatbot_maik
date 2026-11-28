@@ -48,7 +48,8 @@ body {
 }
 
 .intro-view[hidden],
-.projects-view[hidden] {
+.projects-view[hidden],
+.about-view[hidden] {
   display: none;
 }
 
@@ -58,6 +59,43 @@ body {
   padding: 92px clamp(10px, 3vw, 28px);
   display: grid;
   gap: 48px;
+}
+
+.about-view {
+  width: min(100%, 850px);
+  margin-inline: auto;
+  padding: 92px clamp(10px, 3vw, 28px);
+}
+
+.about-heading {
+  font-size: clamp(1.45rem, 3.3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+
+.about-heading > span {
+  display: block;
+}
+
+.about-fragment {
+  display: inline-block;
+}
+
+.about-accent {
+  color: var(--accent);
+}
+
+.about-subtitle {
+  margin-top: 26px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 375px) {
+  .about-lead .about-fragment,
+  .about-accent:lang(de) .about-fragment {
+    display: block;
+  }
 }
 
 .project {
@@ -80,7 +118,8 @@ body {
 }
 
 .typewriter:focus,
-.project-name:focus {
+.project-name:focus,
+.about-heading:focus {
   outline: none;
 }
 
@@ -91,11 +130,39 @@ body {
   object-fit: contain;
 }
 
-.project-description {
+.project-description,
+.about-subtitle {
   max-width: 48ch;
   font-size: clamp(1rem, 2vw, 1.18rem);
   line-height: 1.65;
   color: rgba(31, 31, 28, 0.78);
+}
+
+.project-description {
+  text-wrap: pretty;
+}
+
+.project-closing {
+  max-width: 48ch;
+  margin-top: 8px;
+  font-size: clamp(0.9rem, 1.7vw, 1rem);
+  line-height: 1.5;
+  color: rgba(31, 31, 28, 0.7);
+  text-wrap: balance;
+}
+
+@media (max-width: 375px) {
+  .projects-view {
+    padding-block: 80px;
+  }
+
+  .project {
+    gap: 16px;
+  }
+
+  .project-description {
+    line-height: 1.55;
+  }
 }
 
 .project-link {
@@ -220,18 +287,37 @@ body {
   text-shadow: 0 0 1px rgba(73, 181, 155, 0.04);
 }
 
-.language-switch {
+.language-switch,
+.about-toggle {
   position: fixed;
   z-index: 1;
   inset-block-start: var(--nav-inset);
+  border-radius: 9px;
+  background: rgba(31, 79, 69, 0.06);
+  font-size: 0.78rem;
+}
+
+.language-switch {
   inset-inline-end: var(--nav-inset);
   display: flex;
   align-items: center;
   padding-inline: 3px;
-  border-radius: 9px;
-  background: rgba(31, 79, 69, 0.06);
   color: rgba(31, 31, 28, 0.6);
-  font-size: 0.78rem;
+}
+
+.about-toggle {
+  inset-inline-start: var(--nav-inset);
+  min-height: 36px;
+  padding-inline: 12px;
+  border: 0;
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.about-toggle:hover {
+  background: rgba(31, 79, 69, 0.1);
 }
 
 .language-switch button {
@@ -251,7 +337,8 @@ body {
   font-weight: 700;
 }
 
-.language-switch button:focus-visible {
+.language-switch button:focus-visible,
+.about-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
@@ -365,6 +452,10 @@ body {
   gap: 5px;
 }
 
+.contact-message span {
+  display: block;
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
@@ -372,16 +463,22 @@ body {
   gap: 8px 12px;
 }
 
-.contact-mail {
+.contact-action-buttons {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content) 44px;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.contact-mail,
+.contact-copy {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
-  width: fit-content;
+  min-height: 44px;
   font: inherit;
   font-size: 1rem;
   line-height: 1.2;
-  padding: 12px 16px;
   border: 0;
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(31, 79, 69, 0.12), rgba(31, 79, 69, 0.22));
@@ -390,21 +487,32 @@ body {
   font-weight: 600;
   color: var(--accent-strong);
   text-decoration: none;
-  word-break: break-all;
   transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
-.contact-mail:hover {
+.contact-mail {
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+}
+
+.contact-copy-control {
+  position: relative;
+  display: grid;
+}
+
+.contact-mail:hover,
+.contact-copy:hover {
   transform: translateY(-1px);
   box-shadow: inset 0 0 0 1px rgba(31, 79, 69, 0.24), 0 10px 24px rgba(31, 79, 69, 0.12);
 }
 
-.contact-mail:focus-visible {
+.contact-mail:focus-visible,
+.contact-copy:focus-visible {
   outline: 2px solid rgba(31, 79, 69, 0.35);
   outline-offset: 3px;
 }
 
-.contact-mail.is-copied {
+.contact-copy.is-copied {
   background: linear-gradient(135deg, rgba(44, 125, 74, 0.18), rgba(44, 125, 74, 0.28));
   box-shadow: inset 0 0 0 1px rgba(44, 125, 74, 0.22);
 }
@@ -421,6 +529,39 @@ body {
 .contact-copy-icon {
   flex: none;
   opacity: 0.7;
+}
+
+.contact-copy-check,
+.contact-copy.is-copied .contact-copy-icon {
+  display: none;
+}
+
+.contact-copy.is-copied .contact-copy-check {
+  display: block;
+}
+
+.contact-copy-tooltip {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  inset-block-end: 100%;
+  visibility: hidden;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--widget-accent);
+  color: #f7f3ea;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.contact-copy-control:not(.is-tooltip-dismissed) .contact-copy:focus-visible + .contact-copy-tooltip {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .contact-copy-control:hover:not(.is-tooltip-dismissed) .contact-copy-tooltip {
+    visibility: visible;
+  }
 }
 
 .clipboard-helper {
@@ -558,13 +699,15 @@ body {
 
   .project-toggle,
   .contact-toggle,
-  .contact-mail {
+  .contact-mail,
+  .contact-copy {
     transition: none;
   }
 
   .project-toggle:hover,
   .contact-toggle:hover,
-  .contact-mail:hover {
+  .contact-mail:hover,
+  .contact-copy:hover {
     transform: none;
   }
 }

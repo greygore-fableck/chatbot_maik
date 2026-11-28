@@ -16,23 +16,34 @@ TRANSLATIONS = {
         "intro.line4": "Maik - mit",
         "intro.subtitle1": "Und ich mag gute Ideen.",
         "intro.subtitle2": "Manche davon werden sogar umgesetzt.",
+        "about.heading.opening": "Aufgewachsen",
+        "about.heading.place": "im Ruhrgebiet",
+        "about.heading.internet": "und mit dem Internet.",
+        "about.accent.opening": "Beides hat Spuren",
+        "about.accent.ending": "hinterlassen.",
+        "about.subtitle": (
+            "Ausbildung in Mediengestaltung, Studium der Medieninformatik "
+            "und eine Schwäche für digitale Spielereien."
+        ),
+        "nav.about": "Über mich",
         "nav.contact": "Kontakt",
         "nav.projects": "Projekte",
         "nav.home": "Startseite",
         "contact.title": "Sag Hi.",
-        "contact.question": "Gute Ideen? Fragen? Oder einfach nur Hallo sagen?",
+        "contact.question": "Gute Ideen? Fragen?",
+        "contact.greeting": "Oder einfach nur Hallo sagen?",
         "contact.reply": "Ich freue mich über Post.",
         "contact.close": "Kontakt schließen",
-        "contact.copy": f"E-Mail-Adresse {EMAIL} kopieren",
+        "contact.copy": "E-Mail-Adresse kopieren",
         "contact.copied": "Kopiert!",
         "contact.copy_error": "Kopieren nicht verfügbar",
         "project.wumpis-welt.name": "Wumpis Welt",
         "project.wumpis-welt.category": "Digitaler Spielplatz",
         "project.wumpis-welt.description": (
-            "Ein digitaler Spielplatz, auf dem Kinder ihrer Neugier folgen, "
-            "Neues entdecken und ganz nebenbei etwas lernen können. Ohne Werbung, "
-            "Kaufdruck oder Reizüberflutung. Und im Idealfall auch ohne genervte Erwachsene."
+            "Eine Welt, in der Kinder ihrer Neugier folgen, Neues entdecken und ganz "
+            "nebenbei etwas lernen können. Ohne Werbung, Kaufdruck oder Reizüberflutung."
         ),
+        "project.wumpis-welt.closing": "Für die Kleinen ein Abenteuer. Für die Großen keine Zumutung.",
         "project.wumpis-welt.link": "Wumpis Welt entdecken",
     },
     "en": {
@@ -44,23 +55,34 @@ TRANSLATIONS = {
         "intro.line4": "Maik - with",
         "intro.subtitle1": "And I like good ideas.",
         "intro.subtitle2": "Some of them even become reality.",
+        "about.heading.opening": "Grew up in",
+        "about.heading.place": "Germany's Ruhr region",
+        "about.heading.internet": "and on the internet.",
+        "about.accent.opening": "Both left",
+        "about.accent.ending": "their mark.",
+        "about.subtitle": (
+            "A background in media design, studies in media informatics "
+            "and a soft spot for digital tinkering."
+        ),
+        "nav.about": "About me",
         "nav.contact": "Contact",
         "nav.projects": "Projects",
         "nav.home": "Home",
         "contact.title": "Say Hi.",
-        "contact.question": "Good ideas? Questions? Or just want to say hello?",
+        "contact.question": "Good ideas? Questions?",
+        "contact.greeting": "Or just want to say hello?",
         "contact.reply": "I'd love to hear from you.",
         "contact.close": "Close contact",
-        "contact.copy": f"Copy email address {EMAIL}",
+        "contact.copy": "Copy email address",
         "contact.copied": "Copied!",
         "contact.copy_error": "Copying unavailable",
-        "project.wumpis-welt.name": "Wumpis World",
+        "project.wumpis-welt.name": "Wumpis Welt",
         "project.wumpis-welt.category": "Digital Playground",
         "project.wumpis-welt.description": (
-            "A digital playground where children can follow their curiosity, "
-            "discover new things and learn along the way. No ads, no pressure to buy, "
-            "no overstimulation. And ideally, no annoyed grown-ups either."
+            "A world where children can follow their curiosity, discover new things "
+            "and learn along the way. No ads, no pressure to buy, no overstimulation."
         ),
+        "project.wumpis-welt.closing": "An adventure for little ones. Not an ordeal for grown-ups.",
         "project.wumpis-welt.link": "Explore Wumpis World",
     },
 }

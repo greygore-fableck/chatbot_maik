@@ -13,7 +13,12 @@
           <span data-i18n="{{ key }}name">{{ messages[key ~ "name"] }}</span>
         {% endif %}
       </{{ heading }}>
-      <p class="project-description" data-i18n="{{ key }}description">{{ messages[key ~ "description"] }}</p>
+      <div class="project-copy">
+        <p class="project-description" data-i18n="{{ key }}description">{{ messages[key ~ "description"] }}</p>
+        {% if messages.get(key ~ "closing") %}
+          <p class="project-closing" data-i18n="{{ key }}closing">{{ messages[key ~ "closing"] }}</p>
+        {% endif %}
+      </div>
       <div>
         <a class="project-link" href="{{ project.url }}">
           <span data-i18n="{{ key }}link">{{ messages[key ~ "link"] }}</span>

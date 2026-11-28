@@ -11,6 +11,7 @@ const contactToggle = document.getElementById("contact-widget-button");
 const contactWidget = document.getElementById("contact-widget");
 const contactClose = document.getElementById("contact-widget-close-button");
 const copyButton = document.getElementById("contact-copy-mail");
+const copyControl = copyButton.parentElement;
 const copyStatus = document.getElementById("contact-copy-status");
 let copyResetTimer;
 let copyMessage;
@@ -65,6 +66,12 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
+copyButton.addEventListener("focus", () => copyControl.classList.remove("is-tooltip-dismissed"));
+copyControl.addEventListener("pointerenter", () => copyControl.classList.remove("is-tooltip-dismissed"));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") copyControl.classList.add("is-tooltip-dismissed");
+});
+
 contactToggle.addEventListener("click", () => setContactOpen(contactWidget.hidden));
 contactClose.addEventListener("click", () => {
   setContactOpen(false);
@@ -74,15 +81,21 @@ contactClose.addEventListener("click", () => {
 const projectToggle = document.getElementById("project-toggle");
 const projectToggleLabel = projectToggle.querySelector(".project-toggle-label");
 const projectToggleArrow = projectToggle.querySelector(".project-toggle-arrow");
+const aboutToggle = document.getElementById("about-toggle");
+const aboutToggleLabel = aboutToggle.querySelector("span");
 const intro = document.getElementById("intro-view");
 const projects = document.getElementById("projects-view");
+const about = document.getElementById("about-view");
 const stage = intro.parentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let currentView = intro;
 let switchingView = false;
 
-function updateProjectLabel() {
-  const key = projects.hidden ? "nav.projects" : "nav.home";
-  projectToggleLabel.textContent = translations[language][key];
+function updateNavigation() {
+  const messages = translations[language];
+  projectToggleLabel.textContent = messages[currentView === projects ? "nav.home" : "nav.projects"];
+  projectToggleArrow.hidden = currentView !== projects;
+  aboutToggleLabel.textContent = messages[currentView === about ? "nav.home" : "nav.about"];
 }
 
 function applyLanguage(nextLanguage) {
@@ -104,7 +117,7 @@ function applyLanguage(nextLanguage) {
   for (const button of languageButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.language === nextLanguage));
   }
-  updateProjectLabel();
+  updateNavigation();
   if (copyMessage) copyStatus.textContent = messages[copyMessage];
 }
 
@@ -123,9 +136,8 @@ async function switchLanguage(nextLanguage) {
   if (switchingLanguage || language === nextLanguage) return;
   switchingLanguage = true;
 
-  const regions = contactWidget.hidden
-    ? [stage, projectToggleLabel]
-    : [stage, projectToggleLabel, contactWidget];
+  const regions = [stage, projectToggleLabel, aboutToggleLabel];
+  if (!contactWidget.hidden) regions.push(contactWidget);
   const animate = !reducedMotion.matches && typeof stage.animate === "function";
   const outgoing = animate ? regions.map(region => region.animate(
     [{ opacity: 1 }, { opacity: 0.25 }],
@@ -169,13 +181,11 @@ intro.querySelector(".subtext-line-1").addEventListener(
 );
 window.setTimeout(pulseProjectToggle, 10800);
 
-async function switchView() {
-  if (switchingView) return;
+async function switchView(incoming) {
+  if (switchingView || incoming === currentView) return;
   switchingView = true;
 
-  const showProjects = projects.hidden;
-  const outgoing = showProjects ? intro : projects;
-  const incoming = showProjects ? projects : intro;
+  const outgoing = currentView;
   const animate = !reducedMotion.matches && typeof outgoing.animate === "function";
 
   setContactOpen(false);
@@ -196,12 +206,12 @@ async function switchView() {
   }
 
   intro.classList.add("is-revisited");
-  projectToggleArrow.hidden = !showProjects;
   incoming.hidden = false;
-  updateProjectLabel();
+  currentView = incoming;
+  updateNavigation();
 
   if (animate) {
-    const elements = showProjects ? projects.querySelectorAll(".project > *") : intro.children;
+    const elements = incoming === projects ? projects.querySelectorAll(".project > *") : incoming.children;
     await Promise.all(Array.from(elements, (element, index) => element.animate(
       [
         { opacity: 0, transform: "translateY(14px)" },
@@ -220,4 +230,5 @@ async function switchView() {
   switchingView = false;
 }
 
-projectToggle.addEventListener("click", switchView);
+projectToggle.addEventListener("click", () => switchView(currentView === projects ? intro : projects));
+aboutToggle.addEventListener("click", () => switchView(currentView === about ? intro : about));
