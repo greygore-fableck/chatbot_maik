@@ -27,20 +27,18 @@ stop_pid_file() {
   rm -f "${pid_file}"
 }
 
-stop_pid_file "rasa"
-stop_pid_file "actions"
 stop_pid_file "flask"
 
-# Fallback for manually started processes on known ports.
-fallback_pids="$(lsof -ti :3000 -ti :5005 -ti :5056 || true)"
+# Fallback for a manually started Flask server.
+fallback_pids="$(lsof -ti :3000 || true)"
 if [[ -n "${fallback_pids}" ]]; then
   kill ${fallback_pids} 2>/dev/null || true
   sleep 1
-  remaining="$(lsof -ti :3000 -ti :5005 -ti :5056 || true)"
+  remaining="$(lsof -ti :3000 || true)"
   if [[ -n "${remaining}" ]]; then
     kill -9 ${remaining} 2>/dev/null || true
   fi
-  echo "stopped remaining services on ports 3000/5005/5056"
+  echo "stopped remaining processes on port 3000"
   stopped_any=true
 fi
 

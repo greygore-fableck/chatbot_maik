@@ -18,3 +18,6 @@ models/
 
 # Runtime
 .pids/
+
+# Local backup of the previous application
+/.portfolio-backup/

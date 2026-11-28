@@ -1,0 +1,25 @@
+<section class="projects-view" id="projects-view" aria-label="{{ messages['nav.projects'] }}" data-i18n-label="nav.projects" hidden>
+  {% for project in projects %}
+    {% set key = "project." ~ project.id ~ "." %}
+    <article class="project">
+      {% if messages.get(key ~ "category") %}
+        <p class="project-category" data-i18n="{{ key }}category">{{ messages[key ~ "category"] }}</p>
+      {% endif %}
+      {% set heading = "h1" if loop.first else "h2" %}
+      <{{ heading }} class="project-name" tabindex="-1">
+        {% if project.logo %}
+          <img class="project-logo" src="{{ url_for('static', filename=project.logo) }}" alt="{{ messages[key ~ 'name'] }}" data-i18n="{{ key }}name" data-i18n-attribute="alt" />
+        {% else %}
+          <span data-i18n="{{ key }}name">{{ messages[key ~ "name"] }}</span>
+        {% endif %}
+      </{{ heading }}>
+      <p class="project-description" data-i18n="{{ key }}description">{{ messages[key ~ "description"] }}</p>
+      <div>
+        <a class="project-link" href="{{ project.url }}">
+          <span data-i18n="{{ key }}link">{{ messages[key ~ "link"] }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  {% endfor %}
+</section>

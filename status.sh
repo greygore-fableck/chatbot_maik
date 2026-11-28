@@ -33,7 +33,5 @@ check_service() {
 }
 
 check_service "flask" "3000" "http://127.0.0.1:3000/health"
-check_service "rasa" "5005" "http://127.0.0.1:5005/"
-check_service "actions" "5056" "http://127.0.0.1:5056/health"
 
 exit "${unhealthy}"

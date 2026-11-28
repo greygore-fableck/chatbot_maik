@@ -10,9 +10,5 @@ if ! "${SCRIPT_DIR}/status.sh"; then
   echo "restart check failed. recent logs:"
   echo "--- flask ---"
   tail -n 40 /tmp/chatbot-flask.log 2>/dev/null || true
-  echo "--- rasa ---"
-  tail -n 40 /tmp/chatbot-rasa.log 2>/dev/null || true
-  echo "--- actions ---"
-  tail -n 40 /tmp/chatbot-actions.log 2>/dev/null || true
   exit 1
 fi

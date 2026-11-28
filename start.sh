@@ -49,12 +49,5 @@ wait_http_200() {
   return 1
 }
 
-start_service "actions" env CHATBOT_SERVICE=actions "${SCRIPT_DIR}/run_chatbot.sh"
-start_service "flask" env CHATBOT_SERVICE=flask "${SCRIPT_DIR}/run_chatbot.sh"
-start_service "rasa" env CHATBOT_SERVICE=rasa RASA_MODEL_PATH="${SCRIPT_DIR}/rasa/models/latest.tar.gz" "${SCRIPT_DIR}/run_chatbot.sh"
-
-wait_http_200 "actions" "http://127.0.0.1:5056/health"
+start_service "flask" "${SCRIPT_DIR}/run_chatbot.sh"
 wait_http_200 "flask" "http://127.0.0.1:3000/health"
-wait_http_200 "rasa" "http://127.0.0.1:5005/"
-
-echo "all services are up"
