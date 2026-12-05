@@ -26,6 +26,12 @@ def quiz():
     return send_from_directory(bp.root_path + "/static/quiz", "index.html")
 
 
+@bp.route("/kalender")
+@bp.route("/kalender/")
+def kalender():
+    return send_from_directory(bp.root_path + "/static/kalender", "sanjaadvent.mp4")
+
+
 @bp.route("/favicon.ico")
 def favicon():
     response = send_from_directory(
